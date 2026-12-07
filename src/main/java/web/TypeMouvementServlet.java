@@ -179,7 +179,7 @@ public class TypeMouvementServlet extends HttpServlet {
 		
 		request.setAttribute("activePage", "ventes");
 		request.setAttribute("titrePage", "ListeVentes");
-		request.getRequestDispatcher("/MvtRetourFournisseur.jsp").forward(request, response);
+		request.getRequestDispatcher("/mvtClient.jsp").forward(request, response);
 	}
 	
 	private void retoursclients(HttpServletRequest request,HttpServletResponse response)
@@ -211,7 +211,7 @@ public class TypeMouvementServlet extends HttpServlet {
 		request.setAttribute("activePage", "retours-clients");
 		request.setAttribute("titrePage", "retours-clients");
 		
-		request.getRequestDispatcher("/MvtRetourFournisseur.jsp").forward(request, response);
+		request.getRequestDispatcher("/mvtClient.jsp").forward(request, response);
 		
 	}
 
