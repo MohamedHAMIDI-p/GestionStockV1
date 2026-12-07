@@ -37,7 +37,7 @@
 
                 <div class="panel-header">
 
-                    <div>
+                    <div id="resultatsMouvements">
                         <h3>Liste des Fournisseurs</h3>
                         <p>Consultation des Fournisseurs</p>
                     </div>
@@ -143,7 +143,7 @@
                                                      value="${pageCourante - 1}" />
                                         </c:url>
 
-                                        <a href="${urlPrec}">
+                                        <a href="${urlPrec}#resultatsMouvements">
                                             &laquo; Précédent
                                         </a>
 
@@ -175,7 +175,7 @@
                                                 <c:param name="page" value="${p}" />
                                             </c:url>
 
-                                            <a href="${urlPage}">
+                                            <a href="${urlPage}#resultatsMouvements">
                                                 <c:out value="${p}" />
                                             </a>
 
@@ -196,7 +196,7 @@
                                                      value="${pageCourante + 1}" />
                                         </c:url>
 
-                                        <a href="${urlSuiv}">
+                                        <a href="${urlSuiv}#resultatsMouvements">
                                             Suivant &raquo;
                                         </a>
 

@@ -40,7 +40,7 @@
 					</div>
 					<form id="formRechercheMvt" class="formulaire-recherche-mvt"
 						method="get"
-						action="${pageContext.request.contextPath}/listMouvement">
+						action="${pageContext.request.contextPath}/listMouvement#resultatsMouvements">
 
 						<div class="form-group">
 							<label for="codeArticle">Code article</label> <input type="text"
@@ -121,7 +121,8 @@
 					</form>
 
 					<!-- Historique -->
-					<div class="section-heading history-heading">
+					<div class="section-heading history-heading"
+								id="resultatsMouvements">
 						<div>
 							<h3>Historique des mouvements</h3>
 							<p>Consultez les mouvements enregistrés.</p>
@@ -206,9 +207,11 @@
 										<c:param name="idMouvement" value="${param.idMouvement}" />
 										<c:param name="reference" value="${param.reference}" />
 										<c:param name="cnuf" value="${param.cnuf}" />
+										<c:param name="typeMouvement" value="${param.typeMouvement}"/>
+										<c:param name="dateMouvement" value="${param.dateMouvement}" />
 									</c:url>
 
-									<a href="${urlPrec}"> &laquo; Précédent </a>
+									<a href="${urlPrec}#resultatsMouvements"> &laquo; Précédent </a>
 
 								</c:when>
 
@@ -237,9 +240,11 @@
 											<c:param name="idMouvement" value="${param.idMouvement}" />
 											<c:param name="reference" value="${param.reference}" />
 											<c:param name="cnuf" value="${param.cnuf}" />
+											<c:param name="typeMouvement" value="${param.typeMouvement}"/>
+											<c:param name="dateMouvement" value="${param.dateMouvement}" />
 										</c:url>
 
-										<a href="${urlPage}"> <c:out value="${p}" />
+										<a href="${urlPage}#resultatsMouvements"> <c:out value="${p}" />
 										</a>
 
 									</c:otherwise>
@@ -260,9 +265,11 @@
 										<c:param name="idMouvement" value="${param.idMouvement}" />
 										<c:param name="reference" value="${param.reference}" />
 										<c:param name="cnuf" value="${param.cnuf}" />
+										<c:param name="typeMouvement" value="${param.typeMouvement}"/>
+										<c:param name="dateMouvement" value="${param.dateMouvement}" />
 									</c:url>
 
-									<a href="${urlSuiv}"> Suivant &raquo; </a>
+									<a href="${urlSuiv}#resultatsMouvements"> Suivant &raquo; </a>
 
 								</c:when>
 

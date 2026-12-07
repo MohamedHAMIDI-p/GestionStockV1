@@ -2,7 +2,6 @@ package web;
 
 import java.io.IOException;
 import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.List;
 
 import javax.servlet.ServletException;
@@ -23,7 +22,7 @@ import util.pageLire;
 public class FournisseurServlet extends HttpServlet {
 	
 	private static final long serialVersionUID = 1L;
-	private static final int TAILLE_PAGE=10;
+	private static final int TAILLE_PAGE=5;
 	
 	private FournisseurDao  fournisseurDao;
 	private FournisseurService fournisseurService;
@@ -63,7 +62,7 @@ public class FournisseurServlet extends HttpServlet {
 			request.setAttribute("pageCourante", page);
 			request.setAttribute("nbPages", nbrPages);
 			
-			request.setAttribute("activePage", "fournisseur");
+			request.setAttribute("activePage", "fournisseurs");
 			request.setAttribute("titrePage", "ListFournisseur");
 			
 			

@@ -1,104 +1,154 @@
-
 <aside class="sidebar">
 
-	<div class="brand">
-		<div class="brand-icon">HA</div>
-		<div>
-			<h2>Gestion Stock</h2>
-			<span>Gestion Commerciale</span>
-		</div>
-	</div>
-	<nav class="navigation">
+    <div class="brand">
+        <div class="brand-icon">HA</div>
+        <div>
+            <h2>Gestion Stock</h2>
+            <span>Gestion Commerciale</span>
+        </div>
+    </div>
 
-		<button type="button" class="menu-title menu-toggle"
-			aria-expanded="true" aria-controls="menuPrincipal">
-			<span>MENU PRINCIPAL</span> <span class="menu-arrow">&#9662;</span>
-		</button>
+    <nav class="navigation">
 
-		<div class="menu-items" id="menuPrincipal">
-			<a href="${pageContext.request.contextPath}/accueil"
-				class="nav-link ${activePage == 'accueil' ? 'active' : ''}"> <span
-				class="nav-icon">&#9638;</span> Accueil
-			</a>
-		</div>
+        <%-- MENU PRINCIPAL --%>
+        <button type="button"
+                class="menu-title menu-toggle"
+                aria-expanded="${activePage == 'accueil'}"
+                aria-controls="menuPrincipal">
+            <span>MENU PRINCIPAL</span>
+            <span class="menu-arrow">&#9662;</span>
+        </button>
 
-		<button type="button" class="menu-title menu-toggle"
-			aria-expanded="true" aria-controls="menuStock">
-			<span>GESTION DE STOCK</span> <span class="menu-arrow">&#9662;</span>
-		</button>
+        <div class="menu-items ${activePage == 'accueil' ? '' : 'collapsed'}"
+             id="menuPrincipal">
 
-		<div class="menu-items" id="menuStock">
-			<a href="${pageContext.request.contextPath}/articles"
-				class="nav-link ${activePage == 'articles' ? 'active' : ''}"> <span
-				class="nav-icon">&#9635;</span> Articles
-			</a> <a href="${pageContext.request.contextPath}/emplacements"
-				class="nav-link ${activePage == 'emplacements' ? 'active' : ''}">
-				<span class="nav-icon">&#x2316;</span> Emplacements Articles
-			</a> <a href="${pageContext.request.contextPath}/listMouvement"
-				class="nav-link ${activePage == 'mouvements' ? 'active' : ''}">
-				<span class="nav-icon">&#8644;</span> Mouvements de stock
-			</a>
-		</div>
+            <a href="${pageContext.request.contextPath}/accueil"
+               class="nav-link ${activePage == 'accueil' ? 'active' : ''}">
+                <span class="nav-icon">&#9638;</span> Accueil
+            </a>
+        </div>
 
-		<button type="button" class="menu-title menu-toggle"
-			aria-expanded="true" aria-controls="menuAppro">
-			<span>APPROVISIONNEMENT</span> <span class="menu-arrow">&#9662;</span>
-		</button>
 
-		<div class="menu-items" id="menuAppro">
+        <%-- GESTION DE STOCK --%>
+        <button type="button"
+                class="menu-title menu-toggle"
+                aria-expanded="${activePage == 'articles' || activePage == 'emplacements' || activePage == 'mouvements'}"
+                aria-controls="menuStock">
+            <span>GESTION DE STOCK</span>
+            <span class="menu-arrow">&#9662;</span>
+        </button>
 
-			<a href="${pageContext.request.contextPath}/fournisseurs"
-				class="nav-link ${activePage == 'fournisseurs' ? 'active' : ''}">
-				<span class="nav-icon">&#x2659;</span> Fournisseurs
-			</a> <a href="${pageContext.request.contextPath}/commandes"
-				class="nav-link ${activePage == 'commandes' ? 'active' : ''}"> <span
-				class="nav-icon">&#x25A4;</span> Commandes fournisseurs
-			</a> <a href="${pageContext.request.contextPath}/receptions"
-				class="nav-link ${activePage == 'receptions' ? 'active' : ''}">
-				<span class="nav-icon">&#x21E9;</span> Receptions fournisseurs
-			</a> <a href="${pageContext.request.contextPath}/retours-fournisseurs"
-				class="nav-link ${activePage == 'retours-fournisseurs' ? 'active' : ''}">
-				<span class="nav-icon">&#x21B7;</span> Retours fournisseurs
-			</a>
-		</div>
+        <div class="menu-items ${activePage == 'articles' || activePage == 'emplacements' || activePage == 'mouvements' ? '' : 'collapsed'}"
+             id="menuStock">
 
-		<button type="button" class="menu-title menu-toggle"
-			aria-expanded="true" aria-controls="menuVentes">
-			<span>VENTES ET CLIENTS</span> <span class="menu-arrow">&#9662;</span>
-		</button>
+            <a href="${pageContext.request.contextPath}/articles"
+               class="nav-link ${activePage == 'articles' ? 'active' : ''}">
+                <span class="nav-icon">&#9635;</span> Articles
+            </a>
 
-		<div class="menu-items" id="menuVentes">
-			<a href="${pageContext.request.contextPath}/ventes"
-				class="nav-link ${activePage == 'ventes' ? 'active' : ''}"> <span
-				class="nav-icon">&#128722;</span> Ventes
-			</a> <a href="${pageContext.request.contextPath}/client"
-				class="nav-link ${activePage == 'clients' ? 'active' : ''}"> <span
-				class="nav-icon">&#x2667;</span> Clients
-			</a> <a href="${pageContext.request.contextPath}/retours-clients"
-				class="nav-link ${activePage == 'retours-clients' ? 'active' : ''}">
-				<span class="nav-icon">&#x21B6;</span> Retours clients
-			</a>
-		</div>
+            <a href="${pageContext.request.contextPath}/emplacements"
+               class="nav-link ${activePage == 'emplacements' ? 'active' : ''}">
+                <span class="nav-icon">&#x2316;</span> Emplacements Articles
+            </a>
 
-		<button type="button" class="menu-title menu-toggle"
-			aria-expanded="true" aria-controls="menuOperations">
-			<span>OPERATIONS DE STOCK</span> <span class="menu-arrow">&#9662;</span>
-		</button>
+            <a href="${pageContext.request.contextPath}/listMouvement"
+               class="nav-link ${activePage == 'mouvements' ? 'active' : ''}">
+                <span class="nav-icon">&#8644;</span> Mouvements de stock
+            </a>
+        </div>
 
-		<div class="menu-items" id="menuOperations">
-			<a href="${pageContext.request.contextPath}/corrections"
-				class="nav-link ${activePage == 'corrections' ? 'active' : ''}">
-				<span class="nav-icon">&#x00B1;</span> Corrections de stock
-			</a>
-		</div>
 
-	</nav>
+        <%-- APPROVISIONNEMENT --%>
+        <button type="button"
+                class="menu-title menu-toggle"
+                aria-expanded="${activePage == 'fournisseurs' || activePage == 'commandes' || activePage == 'receptions' || activePage == 'retours-fournisseurs'}"
+                aria-controls="menuAppro">
+            <span>APPROVISIONNEMENT</span>
+            <span class="menu-arrow">&#9662;</span>
+        </button>
 
-	<div class="sidebar-footer">
-		<div class="user-avatar">HA</div>
-		<div>
-			<strong>Administrateur</strong> <span>Gestionnaire de stock</span>
-		</div>
-	</div>
-	<script src="${pageContext.request.contextPath}/js/sidebar.js"></script>
+        <div class="menu-items ${activePage == 'fournisseurs' || activePage == 'commandes' || activePage == 'receptions' || activePage == 'retours-fournisseurs' ? '' : 'collapsed'}"
+             id="menuAppro">
+
+            <a href="${pageContext.request.contextPath}/fournisseurs"
+               class="nav-link ${activePage == 'fournisseurs' ? 'active' : ''}">
+                <span class="nav-icon">&#x2659;</span> Fournisseurs
+            </a>
+
+            <a href="${pageContext.request.contextPath}/commandes"
+               class="nav-link ${activePage == 'commandes' ? 'active' : ''}">
+                <span class="nav-icon">&#x25A4;</span> Commandes fournisseurs
+            </a>
+
+            <a href="${pageContext.request.contextPath}/receptions"
+               class="nav-link ${activePage == 'receptions' ? 'active' : ''}">
+                <span class="nav-icon">&#x21E9;</span> Receptions fournisseurs
+            </a>
+
+            <a href="${pageContext.request.contextPath}/retours-fournisseurs"
+               class="nav-link ${activePage == 'retours-fournisseurs' ? 'active' : ''}">
+                <span class="nav-icon">&#x21B7;</span> Retours fournisseurs
+            </a>
+        </div>
+
+
+        <%-- VENTES ET CLIENTS --%>
+        <button type="button"
+                class="menu-title menu-toggle"
+                aria-expanded="${activePage == 'ventes' || activePage == 'clients' || activePage == 'retours-clients'}"
+                aria-controls="menuVentes">
+            <span>VENTES ET CLIENTS</span>
+            <span class="menu-arrow">&#9662;</span>
+        </button>
+
+        <div class="menu-items ${activePage == 'ventes' || activePage == 'clients' || activePage == 'retours-clients' ? '' : 'collapsed'}"
+             id="menuVentes">
+
+            <a href="${pageContext.request.contextPath}/ventes"
+               class="nav-link ${activePage == 'ventes' ? 'active' : ''}">
+                <span class="nav-icon">&#128722;</span> Ventes
+            </a>
+
+            <a href="${pageContext.request.contextPath}/client"
+               class="nav-link ${activePage == 'clients' ? 'active' : ''}">
+                <span class="nav-icon">&#x2667;</span> Clients
+            </a>
+
+            <a href="${pageContext.request.contextPath}/retours-clients"
+               class="nav-link ${activePage == 'retours-clients' ? 'active' : ''}">
+                <span class="nav-icon">&#x21B6;</span> Retours clients
+            </a>
+        </div>
+
+
+        <%-- OPERATIONS DE STOCK --%>
+        <button type="button"
+                class="menu-title menu-toggle"
+                aria-expanded="${activePage == 'corrections'}"
+                aria-controls="menuOperations">
+            <span>OPERATIONS DE STOCK</span>
+            <span class="menu-arrow">&#9662;</span>
+        </button>
+
+        <div class="menu-items ${activePage == 'corrections' ? '' : 'collapsed'}"
+             id="menuOperations">
+
+            <a href="${pageContext.request.contextPath}/corrections"
+               class="nav-link ${activePage == 'corrections' ? 'active' : ''}">
+                <span class="nav-icon">&#x00B1;</span> Corrections de stock
+            </a>
+        </div>
+
+    </nav>
+
+    <div class="sidebar-footer">
+        <div class="user-avatar">HA</div>
+        <div>
+            <strong>Administrateur</strong>
+            <span>Gestionnaire de stock</span>
+        </div>
+    </div>
+
+    <script src="${pageContext.request.contextPath}/js/sidebar.js"></script>
+
 </aside>

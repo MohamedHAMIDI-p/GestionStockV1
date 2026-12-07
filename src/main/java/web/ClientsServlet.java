@@ -23,7 +23,7 @@ import util.pageLire;
 public class ClientsServlet extends HttpServlet {
 
     private static final long serialVersionUID = 1L;
-    private static final int TAILLE_PAGE=10;
+    private static final int TAILLE_PAGE=5;
 
     private ClientDao clientDao;
     private  ClientService secrviceClient;
@@ -179,7 +179,7 @@ public class ClientsServlet extends HttpServlet {
 				req.setAttribute("pageCourante", page);
 				req.setAttribute("nbPages", nbrPages);
 				
-				req.setAttribute("activePage", "Client");
+				req.setAttribute("activePage", "clients");
 				req.setAttribute("titrePage", "Client");
 				
 				req.getRequestDispatcher("Client.jsp").forward(req, resp);	

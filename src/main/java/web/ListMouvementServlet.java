@@ -27,7 +27,7 @@ import util.pageLire;
 public class ListMouvementServlet extends HttpServlet {
 	
 	private static final long serialVersionUID = 1L;
-	private static final int TAILLE_PAGE=10;
+	private static final int TAILLE_PAGE=5;
 	private ArticleDao articleDao;
 	private ClientDao clientDao;
 	private mvtStockDao mvtDao;
@@ -154,6 +154,7 @@ public class ListMouvementServlet extends HttpServlet {
 	        request.setAttribute("idMouvement", idParam);
 	        request.setAttribute("reference", reference);
 	        request.setAttribute("cnuf", cnuf);
+	        request.setAttribute("typeMouvement", typeParam);
 
 	        request.setAttribute("activePage", "mouvements");
 	        request.setAttribute("titrePage", "Mouvements de stock");

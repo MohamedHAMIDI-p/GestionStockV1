@@ -222,6 +222,10 @@
     margin-top: 4px;
 }
 
+#resultatsMouvements {
+    scroll-margin-top: 20px;
+}
+
 /* Boutons */
 .form-actions {
     display: flex;

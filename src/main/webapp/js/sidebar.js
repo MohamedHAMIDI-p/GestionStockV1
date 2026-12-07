@@ -5,16 +5,33 @@ document.addEventListener("DOMContentLoaded", function () {
 
     boutons.forEach(function (bouton) {
 
+        const menuId = bouton.getAttribute("aria-controls");
+        const menu = document.getElementById(menuId);
+
+        if (!menu) return;
+
+        // Synchroniser l'état initial avec le JSP
+        const ouvert = bouton.getAttribute("aria-expanded") === "true";
+
+        menu.classList.toggle("collapsed", !ouvert);
+
+        // Gestion ouverture / fermeture
         bouton.addEventListener("click", function () {
 
-            const menuId = bouton.getAttribute("aria-controls");
-            const menu = document.getElementById(menuId);
+            const actuellementOuvert =
+                bouton.getAttribute("aria-expanded") === "true";
 
-            const ouvert = bouton.getAttribute("aria-expanded") === "true";
+            const nouvelEtat = !actuellementOuvert;
 
-            bouton.setAttribute("aria-expanded", String(!ouvert));
+            bouton.setAttribute(
+                "aria-expanded",
+                String(nouvelEtat)
+            );
 
-            menu.classList.toggle("collapsed", ouvert);
+            menu.classList.toggle(
+                "collapsed",
+                !nouvelEtat
+            );
 
         });
 

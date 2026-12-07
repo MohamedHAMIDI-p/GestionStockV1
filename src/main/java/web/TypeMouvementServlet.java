@@ -3,6 +3,7 @@ package web;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 import javax.servlet.ServletException;
@@ -29,7 +30,7 @@ import util.pageLire;
 public class TypeMouvementServlet extends HttpServlet {
 	
 	private static final long serialVersionUID = 1L;
-	private static final int TAILLE_PAGE=10;
+	private static final int TAILLE_PAGE=5;
 	
 	private ArticleDao articleDao;
 	private ClientDao clientDao;
@@ -55,29 +56,39 @@ public class TypeMouvementServlet extends HttpServlet {
 
 		String chemin=request.getServletPath();
 		
-		switch(chemin) {	
+		switch(chemin) 
+		{	
 					case "/commandes": afficherCommandes(request,response); break; 
 					case "/receptions": try {
-				afficherReception(request,response);
-			} catch (ServletException | IOException | SQLException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			} break;
+								afficherReception(request,response);
+											} catch (ServletException | IOException | SQLException e) {
+												e.printStackTrace();} break;
 					case "/retours-fournisseurs" : try {
-				afficherRetourFourn(request,response);
-			} catch (ServletException | IOException | SQLException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}break;
+								afficherRetourFourn(request,response);
+											} catch (ServletException | IOException | SQLException e) {
+														// TODO Auto-generated catch block
+												e.printStackTrace();}break;
+					case "/ventes" : try {
+								affichierVente(request, response);
+											} catch (ServletException | IOException | SQLException e) {
+												e.printStackTrace();}break;
+					case "/retours-clients" : try {
+								retoursclients(request, response);
+											} catch (ServletException | IOException | SQLException e) {
+												// TODO Auto-generated catch block
+												e.printStackTrace();}break;
 		}
 	}
-	
 	
 	//Méthode Privé 
 	
 	private void afficherCommandes( HttpServletRequest request,
 	        HttpServletResponse response)
 	                throws ServletException, IOException {
+		
+		
+		request.setAttribute("activePage", "commandes");
+		request.setAttribute("titrePage", "ListretourCommandes");
 		request.getRequestDispatcher("/MvtReception.jsp").forward(request, response);
 	}
 	
@@ -106,7 +117,7 @@ public class TypeMouvementServlet extends HttpServlet {
 		request.setAttribute("pageCourante", page);
 		request.setAttribute("nbPages", nbrPages);
 		
-		request.setAttribute("activePage", "reception");
+		request.setAttribute("activePage", "receptions");
 		request.setAttribute("titrePage", "ListReception");
 		request.getRequestDispatcher("/MvtReception.jsp").forward(request, response);
 	}
@@ -118,7 +129,7 @@ public class TypeMouvementServlet extends HttpServlet {
 		ListMouvementNouveau=new ArrayList<mvtStockDto>();
 		ListMouvement=mvtStockService.findAllMouvement();
 		for(mvtStockDto mvtDto: ListMouvement) {
-			if(("Retour Client").equals(mvtDto.getTypemvtStock().getLibelle())) {
+			if(("Retour Fournisseur").equals(mvtDto.getTypemvtStock().getLibelle())) {
 				ListMouvementNouveau.add(mvtDto);
 			}
 		}
@@ -136,9 +147,72 @@ public class TypeMouvementServlet extends HttpServlet {
 		request.setAttribute("pageCourante", page);
 		request.setAttribute("nbPages", nbrPages);
 		
-		request.setAttribute("activePage", "retourFournisseur");
+		request.setAttribute("activePage", "retours-fournisseurs");
 		request.setAttribute("titrePage", "ListretourFournisseur");
 		request.getRequestDispatcher("/MvtRetourFournisseur.jsp").forward(request, response);
+	}
+	
+	private void affichierVente(HttpServletRequest request,
+			HttpServletResponse response) throws ServletException,IOException,SQLException{
+		List<mvtStockDto> ListMouvement;
+		List<mvtStockDto> ListMouvementNouveau;
+		ListMouvementNouveau=new ArrayList<mvtStockDto>();
+		ListMouvement=mvtStockService.findAllMouvement();
+		for(mvtStockDto mvtDto: ListMouvement) {
+			if("vente".equals(mvtDto.getTypemvtStock().getLibelle())) {
+				ListMouvementNouveau.add(mvtDto);
+			}
+		}
+		int total=ListMouvementNouveau.size();
+		int nbrPages=Math.max(1, 
+								(int)Math.ceil(total/(double)TAILLE_PAGE));
+		int page=pageLire.lireEntier(request.getParameter("page"), 1);
+		page=Math.min(Math.max(page, 1), nbrPages);
+		int debut=(page-1)*TAILLE_PAGE;
+		int fin=Math.min(debut+TAILLE_PAGE, total);
+		
+		request.setAttribute("ventes", ListMouvementNouveau.subList(debut, fin));
+		request.setAttribute("totalvente", total);
+		
+		request.setAttribute("pageCourante", page);
+		request.setAttribute("nbPages", nbrPages);
+		
+		request.setAttribute("activePage", "ventes");
+		request.setAttribute("titrePage", "ListeVentes");
+		request.getRequestDispatcher("/MvtRetourFournisseur.jsp").forward(request, response);
+	}
+	
+	private void retoursclients(HttpServletRequest request,HttpServletResponse response)
+									throws ServletException,IOException,SQLException {
+		List<mvtStockDto> ListMouvement;
+		List<mvtStockDto> ListMouvementNouveau;
+		ListMouvementNouveau=new ArrayList<mvtStockDto>();
+		ListMouvement=mvtStockService.findAllMouvement();
+		
+		for (mvtStockDto  mvtDto : ListMouvement) {
+			if("retour Client".equals(mvtDto.getTypemvtStock().getLibelle()))
+			ListMouvementNouveau.add(mvtDto);			
+		}
+		
+		int total=ListMouvementNouveau.size();
+		int nbrPages=Math.max(1, 
+								(int)Math.ceil(total/(double)TAILLE_PAGE));
+		int page=pageLire.lireEntier(request.getParameter("page"), 1);
+		page=Math.min(Math.max(page, 1), nbrPages);
+		int debut=(page-1)*TAILLE_PAGE;
+		int fin=Math.min(debut+TAILLE_PAGE, total);
+		
+		request.setAttribute("retour Client", ListMouvementNouveau.subList(debut, fin));
+		request.setAttribute("totalRetourClient", total);
+		
+		request.setAttribute("pageCourante", page);
+		request.setAttribute("nbPages", nbrPages);
+		
+		request.setAttribute("activePage", "retours-clients");
+		request.setAttribute("titrePage", "retours-clients");
+		
+		request.getRequestDispatcher("/MvtRetourFournisseur.jsp").forward(request, response);
+		
 	}
 
 }
