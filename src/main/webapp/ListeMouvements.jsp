@@ -472,7 +472,7 @@
         })
         .then(function (rep) {
             // Le Servlet Clients doit renvoyer "existe" et "nomComplet".
-            if (rep.existe === true) {
+            if (rep.exists === true) {
                 ouvrirConfirmation(rep.nomComplet || '');
             } else {
                 ouvrirCreationClient(code);

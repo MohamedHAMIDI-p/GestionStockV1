@@ -26,7 +26,7 @@ import service.Impl.MvtStockServiceImpl;
 import util.pageLire;
 
 @WebServlet(name = "TypeMouvements",urlPatterns = 
-{"/commandes","/receptions","/retours-fournisseurs","/ventes","/retours-clients","/corrections"})
+{"/emplacements","/commandes","/receptions","/retours-fournisseurs","/ventes","/retours-clients","/corrections"})
 public class TypeMouvementServlet extends HttpServlet {
 	
 	private static final long serialVersionUID = 1L;
@@ -58,6 +58,8 @@ public class TypeMouvementServlet extends HttpServlet {
 		
 		switch(chemin) 
 		{	
+					
+					case "/emplacements" : achicheremplacements(request,response); break; 
 					case "/commandes": afficherCommandes(request,response); break; 
 					case "/receptions": try {
 								afficherReception(request,response);
@@ -82,13 +84,23 @@ public class TypeMouvementServlet extends HttpServlet {
 	
 	//Méthode Privé 
 	
+	private void achicheremplacements( HttpServletRequest request,
+	        HttpServletResponse response)
+	                throws ServletException, IOException {
+		
+		
+		request.setAttribute("activePage", "emplacements");
+		request.setAttribute("titrePage", "Emplacements");
+		request.getRequestDispatcher("/MvtReception.jsp").forward(request, response);
+	}
+	
 	private void afficherCommandes( HttpServletRequest request,
 	        HttpServletResponse response)
 	                throws ServletException, IOException {
 		
 		
 		request.setAttribute("activePage", "commandes");
-		request.setAttribute("titrePage", "ListretourCommandes");
+		request.setAttribute("titrePage", "CommandesF");
 		request.getRequestDispatcher("/MvtReception.jsp").forward(request, response);
 	}
 	
@@ -118,7 +130,7 @@ public class TypeMouvementServlet extends HttpServlet {
 		request.setAttribute("nbPages", nbrPages);
 		
 		request.setAttribute("activePage", "receptions");
-		request.setAttribute("titrePage", "ListReception");
+		request.setAttribute("titrePage", "ReceptionF");
 		request.getRequestDispatcher("/MvtReception.jsp").forward(request, response);
 	}
 	
@@ -148,7 +160,7 @@ public class TypeMouvementServlet extends HttpServlet {
 		request.setAttribute("nbPages", nbrPages);
 		
 		request.setAttribute("activePage", "retours-fournisseurs");
-		request.setAttribute("titrePage", "ListretourFournisseur");
+		request.setAttribute("titrePage", "RetourF");
 		request.getRequestDispatcher("/MvtRetourFournisseur.jsp").forward(request, response);
 	}
 	
@@ -171,14 +183,14 @@ public class TypeMouvementServlet extends HttpServlet {
 		int debut=(page-1)*TAILLE_PAGE;
 		int fin=Math.min(debut+TAILLE_PAGE, total);
 		
-		request.setAttribute("ventes", ListMouvementNouveau.subList(debut, fin));
+		request.setAttribute("listventes", ListMouvementNouveau.subList(debut, fin));
 		request.setAttribute("totalvente", total);
 		
 		request.setAttribute("pageCourante", page);
 		request.setAttribute("nbPages", nbrPages);
 		
 		request.setAttribute("activePage", "ventes");
-		request.setAttribute("titrePage", "ListeVentes");
+		request.setAttribute("titrePage", "Ventes");
 		request.getRequestDispatcher("/mvtClient.jsp").forward(request, response);
 	}
 	
@@ -190,7 +202,7 @@ public class TypeMouvementServlet extends HttpServlet {
 		ListMouvement=mvtStockService.findAllMouvement();
 		
 		for (mvtStockDto  mvtDto : ListMouvement) {
-			if("retour Client".equals(mvtDto.getTypemvtStock().getLibelle()))
+			if("Retour Client".equals(mvtDto.getTypemvtStock().getLibelle()))
 			ListMouvementNouveau.add(mvtDto);			
 		}
 		
@@ -202,14 +214,14 @@ public class TypeMouvementServlet extends HttpServlet {
 		int debut=(page-1)*TAILLE_PAGE;
 		int fin=Math.min(debut+TAILLE_PAGE, total);
 		
-		request.setAttribute("retour Client", ListMouvementNouveau.subList(debut, fin));
+		request.setAttribute("retoursClients", ListMouvementNouveau.subList(debut, fin));
 		request.setAttribute("totalRetourClient", total);
 		
 		request.setAttribute("pageCourante", page);
 		request.setAttribute("nbPages", nbrPages);
 		
 		request.setAttribute("activePage", "retours-clients");
-		request.setAttribute("titrePage", "retours-clients");
+		request.setAttribute("titrePage", "RetoursC");
 		
 		request.getRequestDispatcher("/mvtClient.jsp").forward(request, response);
 		

@@ -63,7 +63,7 @@ public class FournisseurServlet extends HttpServlet {
 			request.setAttribute("nbPages", nbrPages);
 			
 			request.setAttribute("activePage", "fournisseurs");
-			request.setAttribute("titrePage", "ListFournisseur");
+			request.setAttribute("titrePage", "Fournisseur");
 			
 			
 			request.getRequestDispatcher("Fournisseur.jsp").forward(request, response);	

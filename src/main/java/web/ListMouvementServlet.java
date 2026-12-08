@@ -157,7 +157,7 @@ public class ListMouvementServlet extends HttpServlet {
 	        request.setAttribute("typeMouvement", typeParam);
 
 	        request.setAttribute("activePage", "mouvements");
-	        request.setAttribute("titrePage", "Mouvements de stock");
+	        request.setAttribute("titrePage", "Mouvements");
 
 	    } catch (SQLException e) {
 	        e.printStackTrace();

@@ -142,6 +142,74 @@ public class ArticleDaoImpl implements ArticleDao {
 		
 		return lisArtdto;
 	}
+	
+	
+	@Override
+	public List<ArticleDto> rechercherArticles(String type, String valeur)
+	        throws SQLException {
+
+	    String colonne;
+
+	    switch (type) {
+
+	        case "code":
+	            colonne = "a.codeArticle";
+	            break;
+
+	        case "designation":
+	            colonne = "a.designation";
+	            break;
+
+	        case "categorie":
+	            colonne = "c.nomCategory";
+	            break;
+
+	        case "fournisseur":
+	            colonne = "f.nomFournisseur";
+	            break;
+
+	        default:
+	            throw new IllegalArgumentException("Critère de recherche invalide");
+	    }
+
+	    String sql = "SELECT a.codeArticle, a.designation, "
+	            + "a.prixVenteArticle, a.tvaArticle, a.stockActuel, "
+	            + "f.cnuf, c.nomCategory, f.nomFournisseur "
+	            + "FROM article a "
+	            + "LEFT JOIN category c ON a.idCategory = c.id "
+	            + "LEFT JOIN fournisseur f ON a.idFournisseur = f.id "
+	            + "WHERE " + colonne + " LIKE ? "
+	            + "ORDER BY a.codeArticle ASC";
+
+	    List<ArticleDto> liste = new ArrayList<>();
+
+	    try (Connection cn = util.utilConnexion.getConn();
+	         PreparedStatement ps = cn.prepareStatement(sql)) {
+
+	        ps.setString(1, "%" + valeur + "%");
+
+	        try (ResultSet rs = ps.executeQuery()) {
+
+	            while (rs.next()) {
+
+	                ArticleDto dto = new ArticleDto();
+
+	                dto.setCodeArticle(rs.getString("codeArticle"));
+	                dto.setDesignation(rs.getString("designation"));
+	                dto.setPrixVente(rs.getDouble("prixVenteArticle"));
+	                dto.setTvaArt(TvaArticle.fromTaux(rs.getInt("tvaArticle")));
+	                dto.setCnufFournisseur(rs.getString("cnuf"));
+	                dto.setNomCategory(rs.getString("nomCategory"));
+	                dto.setNomFournisseur(rs.getString("nomFournisseur"));
+	                dto.setStockActuel(rs.getInt("stockActuel"));
+
+	                liste.add(dto);
+	            }
+	        }
+	    }
+
+	    return liste;
+	}
 
 	@Override
 	public void updateArticle(Article a) {

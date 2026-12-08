@@ -47,12 +47,15 @@ public class TestArticle {
 			
 			//ClientDto clientDto=new ClientDto("C008","HAMIDI","ACHRAF");
 			//secrviceClient.ajouterClient(clientDto);
-			ClientDto C1=secrviceClient.findByCodeClientSer("C002");
+			client C11=new client();
+			ClientDto C1=null;
+			C1.fromEntity(C11);
+			C1=secrviceClient.findByCodeClientSer("COMPTOIR");
 			List<client> listeClient=secrviceClient.findListClientALL();
 			System.out.println("Nombre List Client : "+listeClient.size());
-			//System.out.println(JsonUtil.toPrettyJson(C1));
+			System.out.println(JsonUtil.toPrettyJson(C1));
 			for(client c: listeClient) {
-				System.out.println(JsonUtil.toPrettyJson(c));
+				//System.out.println(JsonUtil.toPrettyJson(c));
 			}
 			System.out.println("================================================");
 			System.out.println("===============Ajouter Fournisseur==================");

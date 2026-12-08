@@ -91,6 +91,12 @@ public class ArticleServiceImpl implements ArticleService {
 	public List<ArticleDto> findListArticleDto() throws SQLException {
 		return articleDao.findAllArticleDto();
 	}
+	
+	@Override
+	public List<ArticleDto> rechercherArticles(String type, String valeur)
+	        throws SQLException {
+	    return articleDao.rechercherArticles(type, valeur);
+	}
 
 	@Override
 	public ArticleDetailDto trouverDetailArticle(String codeArticle) throws SQLException {

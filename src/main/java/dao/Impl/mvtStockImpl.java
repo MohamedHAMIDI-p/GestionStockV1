@@ -123,7 +123,7 @@ public class mvtStockImpl implements mvtStockDao {
 	public List<mvtStockDto> findAllMouvement() throws SQLException {
 		
 		List<mvtStockDto> lisMouvement=new ArrayList<mvtStockDto>();
-		String sql="SELECT  a.codeArticle,m.typeMouvement, m.variation, m.motif, m.reference, m.commentaire,m.dateMouvement,f.cnuf, f.nomFournisseur, "
+		String sql="SELECT  m.id,a.codeArticle,m.typeMouvement, m.variation, m.motif, m.reference, m.commentaire,m.dateMouvement,f.cnuf, f.nomFournisseur, "
 				+ " c. nomClient,c.prenomClient  "
 				+ "  FROM mouvement m  "
 				+ " JOIN article a ON a.id = m.idArticle "
@@ -223,6 +223,7 @@ public class mvtStockImpl implements mvtStockDao {
 	private mvtStockDto mapMouvement(ResultSet rs) throws SQLException {
 
 		mvtStockDto mvtStkDto= new mvtStockDto();
+		mvtStkDto.setId(rs.getInt("id"));
 		mvtStkDto.setCodeArticle(rs.getString("codeArticle"));
 		mvtStkDto.setTypemvtStock(TypeMvtStock.valueOf(rs.getString("typeMouvement")));
 		String motif=rs.getString("motif");

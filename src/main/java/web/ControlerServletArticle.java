@@ -55,7 +55,22 @@ public class ControlerServletArticle extends HttpServlet {
 	private void afficherListArticle(HttpServletRequest req,HttpServletResponse resp) 
 			throws ServletException,IOException,SQLException
 	{
-		List<ArticleDto> articleDtos=articleService.findListArticleDto();
+		//List<ArticleDto> articleDtos=articleService.findListArticleDto();
+		
+		String type = req.getParameter("typeRecherche");
+		String valeur = req.getParameter("valeur");
+		
+		List<ArticleDto> articleDtos;
+		
+		if (valeur == null || valeur.trim().isEmpty()) {
+
+		    articleDtos = articleService.findListArticleDto();
+
+		}else {
+			articleDtos = articleService.rechercherArticles(type,valeur.trim()
+			    );
+		}
+		
 		if("json".equals(req.getParameter("format"))) 
 		{
 			JsonUtil.repondreJson(resp,HttpServletResponse.SC_OK,JsonUtil.toPrettyJson(articleDtos));

@@ -13,6 +13,7 @@ public interface ArticleService {
 	 Article trouverArticle(String codeArticle) throws SQLException;
 	 List<Article> findListArticle() throws SQLException;
 	 List<ArticleDto> findListArticleDto() throws SQLException;
+	 List<ArticleDto> rechercherArticles(String type, String valeur) throws SQLException;
 	 void modifierArticle(Article a);
 	 void supprimerArticle(Article a);
 	 ArticleDetailDto trouverDetailArticle(String codeArticle)throws SQLException;

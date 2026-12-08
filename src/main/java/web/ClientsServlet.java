@@ -12,6 +12,7 @@ import javax.servlet.http.HttpServletResponse;
 
 import dao.ClientDao;
 import dao.Impl.ClientDaoImpl;
+import dto.ClientDto;
 import dto.ClientResponse;
 import model.client;
 import service.ClientService;
@@ -25,13 +26,12 @@ public class ClientsServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
     private static final int TAILLE_PAGE=5;
 
-    private ClientDao clientDao;
+    private  ClientDao clientDao = new ClientDaoImpl();
     private  ClientService secrviceClient;
 
     @Override
     public void init() throws ServletException {
-    	
-    	clientDao = new ClientDaoImpl();
+
     	secrviceClient = new ClientServiceImpl(clientDao);
     }
     
@@ -74,7 +74,9 @@ public class ClientsServlet extends HttpServlet {
         try {
             // pour Vérifier l'existance de codeClient
             client existant = clientDao.findByCodeClient(codeClient);
-
+			
+            System.out.println(existant);
+            
             if (existant != null) {
                 JsonUtil.repondreJson(
                     resp,
@@ -186,7 +188,7 @@ public class ClientsServlet extends HttpServlet {
     		}catch(SQLException e) {
     			throw new ServletException("Erreur de charger les Clients",e);
     		}
-    		}else 
+    	}else 
     		{
     		String codeClient = req.getParameter("codeClient");
 
