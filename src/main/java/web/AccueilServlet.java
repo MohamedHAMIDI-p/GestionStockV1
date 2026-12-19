@@ -66,7 +66,7 @@ public class AccueilServlet extends HttpServlet {
 			
 			List<mvtStockDto> mouvementDuJour=mvtService.rechercherMouvements(
 					null, null, null, null, null, dateDuJour);
-			request.setAttribute("derniersMouvements", mouvementDuJour);
+			request.setAttribute("derniersMouvements", mouvementDuJour);//derniersMouvements
 			
 			int totalArticles=articleDtos.size();
 			request.setAttribute("totalArticles", totalArticles);
