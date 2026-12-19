@@ -1,28 +1,35 @@
 package test;
 
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
 import dao.ArticleDao;
+import dao.CategoryDao;
 import dao.ClientDao;
 import dao.FournisseurDao;
 import dao.Impl.ArticleDaoImpl;
+import dao.Impl.CategoryDaoIpml;
 import dao.Impl.ClientDaoImpl;
 import dao.Impl.FournisseurDaoImpl;
 import dao.Impl.mvtStockImpl;
 import dto.ArticleDetailDto;
 import dto.ArticleDto;
+import dto.CategoryDto;
 import dto.ClientDto;
 import dto.mvtStockDto;
 import model.Article;
+import model.Category;
 import model.Fournisseur;
 import model.client;
 import service.ArticleService;
+import service.CategoryService;
 import service.ClientService;
 import service.FournisseurService;
 import service.MvtStockService;
 import service.Impl.ArticleServiceImpl;
+import service.Impl.CategoryServiceImpl;
 import service.Impl.ClientServiceImpl;
 import service.Impl.FournisseurServiceImpl;
 import service.Impl.MvtStockServiceImpl;
@@ -41,10 +48,21 @@ public class TestArticle {
 		ClientService secrviceClient=new ClientServiceImpl(clientDao);
 		List<Article> lisArt=service.findListArticle();
 		List<ArticleDto> listArtDto=service.findListArticleDto();
+		CategoryDao categoryDao=new CategoryDaoIpml();
+		CategoryService categoryService=new CategoryServiceImpl(categoryDao,dao);
+		List<CategoryDto> listDtoCategories;
 		ArticleDetailDto article;
 		try {
+			System.out.println("===============List Category==================");
+			//Recuperation la listes depuis la base de donnes
+			listDtoCategories=categoryService.findAllCategoriesDto();
+			for(CategoryDto catDTO : listDtoCategories) {
+				if (catDTO.getId() == 1) {
+			        System.out.println(JsonUtil.toPrettyJson(catDTO));
+			    }
+			}
+			System.out.println("===============Fin Category==================");			
 			System.out.println("===============Ajouter Client==================");
-			
 			//ClientDto clientDto=new ClientDto("C008","HAMIDI","ACHRAF");
 			//secrviceClient.ajouterClient(clientDto);
 			client C11=new client();

@@ -144,3 +144,44 @@ INSERT INTO client (codeClient, nomClient, prenomClient, telephoneClient, dateCr
   SET idClient = (SELECT id FROM client WHERE codeClient = 'COMPTOIR')
   WHERE typeMouvement IN ('VENTE', 'RETOUR_ENTREE', 'vente', 'retourEntre');
 
+  
+-- pour l'emplacemnt de l'article on doit modifier la table category 
+-- adapter par date debut et date fin de la sturcter category
+
+  ALTER TABLE category
+ADD COLUMN codeCategory VARCHAR(50) NULL,
+ADD COLUMN parent_id INT NULL,
+ADD COLUMN dateDebutValidite DATE NULL,
+ADD COLUMN dateFinValidite DATE NULL,
+ADD COLUMN dateCreation DATETIME DEFAULT CURRENT_TIMESTAMP,
+ADD COLUMN dateModification DATETIME DEFAULT CURRENT_TIMESTAMP
+    ON UPDATE CURRENT_TIMESTAMP;
+    
+    
+    ALTER TABLE category
+ADD CONSTRAINT fk_category_parent
+FOREIGN KEY (parent_id) REFERENCES category(id);
+
+--Règle 1 : la date de début ne doit pas être postérieure à la date de fin.
+--Règle 2 : une catégorie ne peut pas être utilisée avant sa date de début.
+--Règle 3 : une catégorie ne peut pas être utilisée après sa date de fin.
+--Règle 4 : une catégorie enfant ne doit pas avoir une période de validité dépassant celle de son parent.
+
+-- Visualisation de ta structure
+--P00 - RACINE
+-- Alimentaire
+-- Produits frais
+-- Produits non frais
+-- Épicerie
+-- Hygiène
+
+SELECT
+    enfant.id,
+    enfant.codeCategory,
+    enfant.nomCategory,
+    parent.nomCategory AS categorieParent,
+    enfant.parent_id
+FROM category enfant
+LEFT JOIN category parent
+ON enfant.parent_id = parent.id
+ORDER BY enfant.id;
