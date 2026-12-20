@@ -95,4 +95,12 @@ public class CategoryServiceImpl implements CategoryService {
 	    return prefixe + String.format("%02d", prochainNumero);
 	}
 
+	public void ajouterCategory(Category category) throws SQLException {
+
+	    String code = genererCodeCategory(category.getParentId());
+
+	    category.setCodeCategory(code);
+
+	    categoryDao.saveCategory(category);
+	}
 }
