@@ -169,11 +169,12 @@ FOREIGN KEY (parent_id) REFERENCES category(id);
 
 -- Visualisation de ta structure
 --P00 - RACINE
--- Alimentaire
--- Produits frais
--- Produits non frais
--- Épicerie
--- Hygiène
+--P01 Alimentaire
+--P0101 Produits frais
+--P010101 Produits laitiers
+--P0102 Produits non frais
+--P04 Épicerie
+--P05 Hygiène
 
 SELECT
     enfant.id,

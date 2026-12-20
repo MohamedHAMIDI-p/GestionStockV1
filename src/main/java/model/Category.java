@@ -20,6 +20,24 @@ public class Category extends AbstractEntity {
 	
 	public Category() {}
 
+	public Category(String nomCategory, Integer parentId,Date dateDebutValidite, Date dateFinValidite) {
+		this.nomCategory = nomCategory;
+		this.parentId = parentId;
+		this.dateDebutValidite = dateDebutValidite;
+		this.dateFinValidite = dateFinValidite;
+	}
+	
+	public Category(int id, Date dateCreation, Date dateModification, String nomCategory, Integer parentId,
+			Date dateDebutValidite, Date dateFinValidite) {
+		super(id, dateCreation, dateModification);
+		this.nomCategory = nomCategory;
+		this.parentId = parentId;
+		this.dateDebutValidite = dateDebutValidite;
+		this.dateFinValidite = dateFinValidite;
+	}
+
+
+
 	public String getCodeCategory() {
 		return codeCategory;
 	}

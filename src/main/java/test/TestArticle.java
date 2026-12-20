@@ -19,6 +19,7 @@ import dto.ArticleDto;
 import dto.CategoryDto;
 import dto.ClientDto;
 import dto.mvtStockDto;
+import exception.TvaArticle;
 import model.Article;
 import model.Category;
 import model.Fournisseur;
@@ -49,10 +50,20 @@ public class TestArticle {
 		List<Article> lisArt=service.findListArticle();
 		List<ArticleDto> listArtDto=service.findListArticleDto();
 		CategoryDao categoryDao=new CategoryDaoIpml();
-		CategoryService categoryService=new CategoryServiceImpl(categoryDao,dao);
+		CategoryService categoryService=new CategoryServiceImpl(categoryDao);
 		List<CategoryDto> listDtoCategories;
 		ArticleDetailDto article;
 		try {
+			System.out.println("===============Debut Ajouter Category==================");
+			Category category= new Category("PPR TM TUBE",23,
+			java.sql.Date.valueOf("2026-12-20"), 
+			java.sql.Date.valueOf("2026-12-25"));
+			System.out.println(category.getNomCategory());
+			System.out.println(category.getParentId());
+			System.out.println(category.getDateDebutValidite());
+			System.out.println(category.getDateFinValidite());
+			//categoryService.ajouterCategory(category);
+			System.out.println("===============Fin Ajourte Category==================");
 			System.out.println("===============List Category==================");
 			//Recuperation la listes depuis la base de donnes
 			listDtoCategories=categoryService.findAllCategoriesDto();
@@ -84,18 +95,18 @@ public class TestArticle {
 			//System.out.println(JsonUtil.toPrettyJson(f));
 			System.out.println("================================================");
 			System.out.println("===============Ajouter Article==================");
-			/*Article a= new Article("ART015","POMPE",2,6,new Date(),new Date());
-			a.setPrixAchatArticle(300);
-			a.setPrixVenteArticle(200);
-			a.setPrixRevient(10);
+			Article a= new Article("ART0221","embout male 40*50*11/4 pvc pression",3,2,new Date(),new Date());
+			a.setPrixAchatArticle(20);
+			a.setPrixVenteArticle(35);
+			a.setPrixRevient(2);
 			a.setTvaArticle(TvaArticle.fromTaux(7));
-			a.setIdCategory(3);
-			a.setIdFournisseur(1);*/
+			//a.setIdCategory(3);
+			//a.setIdFournisseur(1);
 			//service.ajouterArticle(a);
 			
 			System.out.println("================================================");
 			System.out.println("=============Afficher Article====================");	
-			article = service.trouverDetailArticle("ART013");
+			article = service.trouverDetailArticle("ART016");
 			System.out.println("=============Article JSON====================");
 			//System.out.println(JsonUtil.toPrettyJson(article));
 			System.out.println("=============Article normal====================");
