@@ -1,6 +1,7 @@
 package web;
 
 import java.io.IOException;
+import java.sql.Date;
 import java.sql.SQLException;
 import java.util.List;
 
@@ -11,9 +12,14 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 import dao.Impl.ArticleDaoImpl;
+import dao.Impl.CategoryDaoIpml;
 import dto.ArticleDto;
+import model.Category;
 import service.ArticleService;
+import service.CategoryService;
 import service.Impl.ArticleServiceImpl;
+import service.Impl.CategoryServiceImpl;
+import util.JsonUtil;
 import util.pageLire;
 
 @WebServlet(name = "articlesCategorie",urlPatterns = "/articlesCategorie")
@@ -23,10 +29,12 @@ public class ArticlesParCategorieServlet extends HttpServlet {
     private static final int TAILLE_PAGE = 5;
 
     private ArticleService articleService;
+    private CategoryService categoryService;
 
     @Override
     public void init() throws ServletException {
         articleService = new ArticleServiceImpl(new ArticleDaoImpl());
+        categoryService = new CategoryServiceImpl(new CategoryDaoIpml());
     }
 
     @Override
@@ -55,6 +63,7 @@ public class ArticlesParCategorieServlet extends HttpServlet {
             int fin = Math.min(debut + TAILLE_PAGE, total);
 
             req.setAttribute("articles", articleDtos.subList(debut, fin));
+            req.setAttribute("categories", categoryService.findAllCategoriesDto());
             req.setAttribute("totalArticles", total);
             req.setAttribute("pageCourante", page);
             req.setAttribute("nbPages", nbPages);
@@ -70,5 +79,50 @@ public class ArticlesParCategorieServlet extends HttpServlet {
             log("Erreur lors du chargement des articles par catégorie", e);
             resp.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
         }
+    }
+    
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) 
+    		throws ServletException, IOException {
+
+    	request.setCharacterEncoding("UTF-8");
+    	String nom=request.getParameter("nomCategory");
+    	String parent=request.getParameter("parentCategory");
+    	String debut=request.getParameter("dateDebut");
+    	String fin=request.getParameter("dateFin");
+    	
+    	try {
+    	if(nom==null || nom.trim().isEmpty()) {
+    		JsonUtil.repondreJson(response, 
+    				HttpServletResponse.SC_BAD_REQUEST, 
+    				JsonUtil.erreurJson("Nom vide", "CATEGORY_CREATE_ERROR"));
+    		return;
+    	}
+    	
+    	int parentId=Integer.parseInt(parent.trim());
+    	
+    	Category c=new Category();
+    	c.setNomCategory(nom);
+    	c.setParentId(parentId);
+    	
+    	if(debut != null && !debut.isEmpty()) {
+    		c.setDateDebutValidite(Date.valueOf(debut));
+    	}
+    	if(fin !=null && !fin.isEmpty()) {
+    		c.setDateFinValidite(Date.valueOf(fin));
+    	}
+    	categoryService.ajouterCategory(c);
+    	
+    	response.sendRedirect(request.getContextPath()+"/articlesCategorie?idCategorie=" + parentId);
+    	}catch (Exception e) {
+    		getServletContext().log(
+                    "Erreur lors du chargement des données", e
+                );
+
+                response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+                response.getWriter().write(
+                    "{\"erreur\":\"Erreur serveur lors du chargement des données\"}"
+                );
+		}
     }
 }

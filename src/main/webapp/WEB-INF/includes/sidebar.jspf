@@ -45,11 +45,6 @@
                class="nav-link ${activePage == 'articles' ? 'active' : ''}">
                 <span class="nav-icon">&#9635;</span> Articles
             </a>
-
-            <%-- <a href="${pageContext.request.contextPath}/emplacements"
-               class="nav-link ${activePage == 'emplacements' ? 'active' : ''}">
-                <span class="nav-icon">&#x2316;</span> Emplacements Articles
-            </a> --%>
             <a href="#"
                id="toggleCategories"
                class="nav-link ${activePage == 'emplacements' ? 'active' : ''}"

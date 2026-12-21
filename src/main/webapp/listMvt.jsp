@@ -115,7 +115,7 @@
 								Rechercher</button>
 
 							<a href="${pageContext.request.contextPath}/listMouvement"
-								class="btn-secondary-mvt"> Réinitialiser </a>
+								class="btn-secondary-mvt"> Reinitialiser </a>
 						</div>
 
 					</form>

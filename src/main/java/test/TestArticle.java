@@ -95,14 +95,14 @@ public class TestArticle {
 			//System.out.println(JsonUtil.toPrettyJson(f));
 			System.out.println("================================================");
 			System.out.println("===============Ajouter Article==================");
-			Article a= new Article("ART0226","robinet d'arret 25 ",8,2,new Date(),new Date());
-			a.setPrixAchatArticle(75);
-			a.setPrixVenteArticle(100);
-			a.setPrixRevient(80);
+			Article a= new Article("ART0227","chauffe d eau 100l bosh",33,5,new Date(),new Date());
+			a.setPrixAchatArticle(2000);
+			a.setPrixVenteArticle(2230);
+			a.setPrixRevient(230);
 			a.setTvaArticle(TvaArticle.fromTaux(7));
 			//a.setIdCategory(3);
 			//a.setIdFournisseur(1);
-			//service.ajouterArticle(a);
+			service.ajouterArticle(a);
 			
 			System.out.println("================================================");
 			System.out.println("=============Afficher Article====================");	
