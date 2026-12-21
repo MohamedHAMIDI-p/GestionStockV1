@@ -212,6 +212,47 @@ public class ArticleDaoImpl implements ArticleDao {
 	}
 
 	@Override
+	public List<ArticleDto> findByCategorieRecursive(int idCategorie) throws SQLException {
+
+		String sql = "WITH RECURSIVE cat_tree AS ( "
+		           + "  SELECT id FROM category WHERE id = ? "
+		           + "  UNION ALL "
+		           + "  SELECT c.id FROM category c "
+		           + "  INNER JOIN cat_tree ct ON c.parent_id = ct.id ) "
+		           + "SELECT a.id, a.codeArticle, a.designation, a.idCategory, "
+		           + "       c.nomCategory, c.codeCategory, "
+		           + "       a.prixVenteArticle, a.stockActuel "
+		           + "FROM article a INNER JOIN category c ON c.id = a.idCategory "
+		           + "WHERE a.idCategory IN (SELECT id FROM cat_tree) "
+		           + "ORDER BY a.codeArticle";
+
+	    List<ArticleDto> liste = new ArrayList<>();
+
+	    try (Connection cn = util.utilConnexion.getConn();
+	         PreparedStatement ps = cn.prepareStatement(sql)) {
+
+	        ps.setInt(1, idCategorie);
+
+	        try (ResultSet rs = ps.executeQuery()) {
+	            while (rs.next()) {
+	                ArticleDto a = new ArticleDto();
+	                a.setIdArticle((rs.getInt("id")));;
+	                a.setCodeArticle(rs.getString("codeArticle"));
+	                a.setDesignation(rs.getString("designation"));
+	                a.setIdCategory(rs.getInt("idCategory"));
+	                a.setNomCategory(rs.getString("nomCategory"));
+	                a.setCodeCategory(rs.getString("codeCategory"));
+	                a.setPrixVente(rs.getDouble("prixVenteArticle"));
+	                a.setStockActuel(rs.getInt("stockActuel"));
+	                liste.add(a);
+	            }
+	        }
+	    }
+	    return liste;
+	}
+	
+	
+	@Override
 	public void updateArticle(Article a) {
 		
 	}

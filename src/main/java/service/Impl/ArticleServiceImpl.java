@@ -111,4 +111,10 @@ public class ArticleServiceImpl implements ArticleService {
 		}
 		return a;
 	}
+
+	@Override
+	public List<ArticleDto> findByCategorie(int id) throws SQLException {
+		// TODO Auto-generated method stub
+		return articleDao.findByCategorieRecursive(id);
+	}
 }

@@ -1,0 +1,92 @@
+.category-menu.collapsed,
+.category-children.collapsed {
+    display: none;
+}
+
+.category-menu ul,
+.category-children {
+    list-style: none;
+    padding-left: 18px;
+    margin: 5px 0;
+}
+
+.category-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 8px;
+    color: #bfc8d6;
+    text-decoration: none;
+    font-size: 13px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.category-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.category-link.selected {
+    background: #2563eb;
+    color: white;
+}
+
+.category-arrow {
+    font-size: 10px;
+    margin-left: 5px;
+}
+
+
+/* Menu principal des catégories */
+.category-menu.collapsed,
+.category-children.collapsed {
+    display: none;
+}
+
+/* Listes */
+.category-menu ul,
+.category-children {
+    list-style: none;
+    padding-left: 18px;
+    margin: 5px 0;
+}
+
+/* Liens catégories */
+.category-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 8px;
+    color: #bfc8d6;
+    text-decoration: none;
+    font-size: 13px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+/* Survol */
+.category-link:hover {
+    background: rgba(255,255,255,0.1);
+    color: white;
+}
+
+/* Catégorie sélectionnée */
+.category-link.selected {
+    background: #2563eb;
+    color: white;
+}
+
+/* Flèches */
+.category-arrow {
+    font-size: 10px;
+    margin-left: 5px;
+}
+
+/* Chargement et erreurs */
+.category-loading,
+.category-error {
+    padding: 8px;
+    color: #bfc8d6;
+    font-size: 12px;
+}

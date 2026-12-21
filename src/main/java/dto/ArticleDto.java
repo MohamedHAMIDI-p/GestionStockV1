@@ -6,6 +6,7 @@ public class ArticleDto {
 
 	private int idArticle;
 	private String codeArticle;
+	private String codeCategory;
 	private String designation;
 	private int idCategory;
 	private int idFournisseur;
@@ -16,7 +17,6 @@ public class ArticleDto {
 	private String cnufFournisseur;
 	private int stockActuel;
 	
-
 	public ArticleDto() {
 		super();
 	}
@@ -32,6 +32,14 @@ public class ArticleDto {
 
 	public String getCodeArticle() {
 		return codeArticle;
+	}
+
+	public String getCodeCategory() {
+		return codeCategory;
+	}
+
+	public void setCodeCategory(String codeCategory) {
+		this.codeCategory = codeCategory;
 	}
 
 

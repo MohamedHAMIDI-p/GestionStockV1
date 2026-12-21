@@ -95,10 +95,10 @@ public class TestArticle {
 			//System.out.println(JsonUtil.toPrettyJson(f));
 			System.out.println("================================================");
 			System.out.println("===============Ajouter Article==================");
-			Article a= new Article("ART0221","embout male 40*50*11/4 pvc pression",3,2,new Date(),new Date());
-			a.setPrixAchatArticle(20);
-			a.setPrixVenteArticle(35);
-			a.setPrixRevient(2);
+			Article a= new Article("ART0226","robinet d'arret 25 ",8,2,new Date(),new Date());
+			a.setPrixAchatArticle(75);
+			a.setPrixVenteArticle(100);
+			a.setPrixRevient(80);
 			a.setTvaArticle(TvaArticle.fromTaux(7));
 			//a.setIdCategory(3);
 			//a.setIdFournisseur(1);

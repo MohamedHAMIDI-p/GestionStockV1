@@ -11,6 +11,7 @@ public interface ArticleService {
 	
 	 void ajouterArticle(Article a) throws SQLException;
 	 Article trouverArticle(String codeArticle) throws SQLException;
+	 List<ArticleDto>  findByCategorie(int id) throws SQLException;
 	 List<Article> findListArticle() throws SQLException;
 	 List<ArticleDto> findListArticleDto() throws SQLException;
 	 List<ArticleDto> rechercherArticles(String type, String valeur) throws SQLException;

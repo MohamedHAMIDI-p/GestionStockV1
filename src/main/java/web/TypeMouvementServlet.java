@@ -26,7 +26,7 @@ import service.Impl.MvtStockServiceImpl;
 import util.pageLire;
 
 @WebServlet(name = "TypeMouvements",urlPatterns = 
-{"/emplacements","/commandes","/receptions","/retours-fournisseurs","/ventes","/retours-clients","/corrections"})
+{"/commandes","/receptions","/retours-fournisseurs","/ventes","/retours-clients","/corrections"})
 public class TypeMouvementServlet extends HttpServlet {
 	
 	private static final long serialVersionUID = 1L;
@@ -91,7 +91,7 @@ public class TypeMouvementServlet extends HttpServlet {
 		
 		request.setAttribute("activePage", "emplacements");
 		request.setAttribute("titrePage", "Emplacements");
-		request.getRequestDispatcher("/MvtReception.jsp").forward(request, response);
+		request.getRequestDispatcher("/Category.jsp").forward(request, response);
 	}
 	
 	private void afficherCommandes( HttpServletRequest request,
