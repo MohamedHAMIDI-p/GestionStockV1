@@ -183,9 +183,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 event.preventDefault();
 
-                var estFerme = ul.classList.contains("collapsed");
-                ul.classList.toggle("collapsed");
-                fleche.textContent = estFerme ? "▼" : "▶";
+                // Fermer les autres branches (hors ancêtres de celle-ci)
+                fermerAutresBranches(lien);
+
+                // Ouvrir cette branche
+                ul.classList.remove("collapsed");
+                fleche.textContent = "▼";
 
                 selectionnerCategorie(lien);
                 chargerArticlesParCategorie(category.id);
@@ -199,6 +202,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 event.preventDefault();
 
+                fermerAutresBranches(lien);
+
                 selectionnerCategorie(lien);
                 chargerArticlesParCategorie(category.id);
             });
@@ -209,8 +214,32 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =========================================
-    // 6. SELECTIONNER UNE CATEGORIE
+    // 6. SELECTION ET BRANCHES OUVERTES
     // =========================================
+
+    // Referme toutes les branches, sauf les ancêtres du lien actif
+    function fermerAutresBranches(lienActif) {
+
+        var aGarder = [];
+        var u = lienActif.closest("ul.category-children");
+
+        while (u) {
+            aGarder.push(u);
+            u = u.parentElement.closest("ul.category-children");
+        }
+
+        categoriesList.querySelectorAll("ul.category-children")
+            .forEach(function (ul) {
+
+                if (aGarder.indexOf(ul) !== -1) return;
+
+                ul.classList.add("collapsed");
+
+                var f = ul.parentElement.querySelector(
+                    ":scope > .category-link > .category-arrow");
+                if (f) f.textContent = "▶";
+            });
+    }
 
     function selectionnerCategorie(lien) {
 
@@ -259,148 +288,155 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-	// =========================================
-	// 7. AFFICHER LES ARTICLES D'UNE CATEGORIE
-	// =========================================
+    // =========================================
+    // 7. AFFICHER LES ARTICLES D'UNE CATEGORIE
+    // =========================================
 
-	var TAILLE_PAGE_CAT = 5;
+    var TAILLE_PAGE_CAT = 5;
 
-	function chargerArticlesParCategorie(idCategorie) {
+    function chargerArticlesParCategorie(idCategorie) {
 
-	    var tbody = document.getElementById("tbodyArticles");
-	    var surPageCategorie = /\/articlesCategorie$/.test(window.location.pathname);
-	    var urlPage = window.contextPath
-	        + "/articlesCategorie?idCategorie=" + encodeURIComponent(idCategorie);
+        var tbody = document.getElementById("tbodyArticles");
+        var surPageCategorie =
+            /\/articlesCategorie$/.test(window.location.pathname);
+        var urlPage = window.contextPath
+            + "/articlesCategorie?idCategorie=" + encodeURIComponent(idCategorie);
 
-	    // Autre page : navigation classique
-	    if (!tbody || !surPageCategorie) {
-	        window.location.href = urlPage;
-	        return;
-	    }
+        // Autre page : navigation classique
+        if (!tbody || !surPageCategorie) {
+            window.location.href = urlPage;
+            return;
+        }
 
-	    fetch(window.contextPath + "/emplacements?idCategorie="
-	          + encodeURIComponent(idCategorie), {
-	        headers: { "Accept": "application/json" }
-	    })
-	    .then(function (response) {
-	        if (!response.ok) throw new Error("Erreur HTTP : " + response.status);
-	        return response.json();
-	    })
-	    .then(function (articles) {
-	        // Vider la recherche éventuelle
-	        var champ = document.getElementById("valeur");
-	        if (champ) champ.value = "";
+        fetch(window.contextPath + "/emplacements?idCategorie="
+              + encodeURIComponent(idCategorie), {
+            headers: { "Accept": "application/json" }
+        })
+        .then(function (response) {
+            if (!response.ok) throw new Error("Erreur HTTP : " + response.status);
+            return response.json();
+        })
+        .then(function (articles) {
 
-	        afficherListeCategorie(articles, 1);
+            // Vider la recherche éventuelle
+            var champ = document.getElementById("valeur");
+            if (champ) champ.value = "";
 
-	        // Garder une URL rechargeable
-	        history.replaceState(null, "", urlPage);
-	    })
-	    .catch(function (error) {
-	        console.error("Erreur chargement articles par categorie :", error);
-	        window.location.href = urlPage;   // repli
-	    });
-	}
+            afficherListeCategorie(articles, 1);
 
-	function afficherListeCategorie(articles, page) {
+            // Garder une URL rechargeable
+            history.replaceState(null, "", urlPage);
+        })
+        .catch(function (error) {
+            console.error("Erreur chargement articles par categorie :", error);
+            window.location.href = urlPage;   // repli
+        });
+    }
 
-	    var tbody    = document.getElementById("tbodyArticles");
-	    var compteur = document.getElementById("compteurArticles");
-	    var pagServeur = document.getElementById("paginationServlet");
-	    var pagAjax    = document.getElementById("paginationAjax");
+    function afficherListeCategorie(articles, page) {
 
-	    var total   = articles.length;
-	    var nbPages = Math.max(1, Math.ceil(total / TAILLE_PAGE_CAT));
-	    page = Math.min(Math.max(page, 1), nbPages);
+        var tbody      = document.getElementById("tbodyArticles");
+        var compteur   = document.getElementById("compteurArticles");
+        var pagServeur = document.getElementById("paginationServlet");
+        var pagAjax    = document.getElementById("paginationAjax");
 
-	    var debut = (page - 1) * TAILLE_PAGE_CAT;
-	    var fin   = Math.min(debut + TAILLE_PAGE_CAT, total);
+        var total   = articles.length;
+        var nbPages = Math.max(1, Math.ceil(total / TAILLE_PAGE_CAT));
+        page = Math.min(Math.max(page, 1), nbPages);
 
-	    // Compteur
-	    if (compteur) {
-	        compteur.textContent = total + " article(s) · Page "
-	            + (total === 0 ? 0 : page) + " / " + nbPages;
-	    }
+        var debut = (page - 1) * TAILLE_PAGE_CAT;
+        var fin   = Math.min(debut + TAILLE_PAGE_CAT, total);
 
-	    // Tableau
-	    tbody.innerHTML = "";
+        // Compteur
+        if (compteur) {
+            compteur.textContent = total + " article(s) · Page "
+                + (total === 0 ? 0 : page) + " / " + nbPages;
+        }
 
-	    if (total === 0) {
-	        var tr0 = document.createElement("tr");
-	        var td0 = document.createElement("td");
-	        td0.colSpan = 7;
-	        td0.textContent = "Aucun article à afficher.";
-	        tr0.appendChild(td0);
-	        tbody.appendChild(tr0);
-	    }
+        // Tableau
+        tbody.innerHTML = "";
 
-	    articles.slice(debut, fin).forEach(function (a) {
+        if (total === 0) {
+            var tr0 = document.createElement("tr");
+            var td0 = document.createElement("td");
+            td0.colSpan = 7;
+            td0.textContent = "Aucun article à afficher.";
+            tr0.appendChild(td0);
+            tbody.appendChild(tr0);
+        }
 
-	        var tr = document.createElement("tr");
+        articles.slice(debut, fin).forEach(function (a) {
 
-	        function cellule(texte, classe) {
-	            var td = document.createElement("td");
-	            if (classe) td.className = classe;
-	            td.textContent = (texte === null || texte === undefined) ? "" : texte;
-	            tr.appendChild(td);
-	        }
+            var tr = document.createElement("tr");
 
-	        cellule(a.codeArticle);
-	        cellule(a.designation);
-	        cellule(a.nomCategory);
-	        cellule(a.codeCategory);
+            function cellule(texte, classe) {
+                var td = document.createElement("td");
+                if (classe) td.className = classe;
+                td.textContent =
+                    (texte === null || texte === undefined) ? "" : texte;
+                tr.appendChild(td);
+            }
 
-	        var prix = Number(a.prixVente);
-	        cellule(isFinite(prix)
-	            ? prix.toLocaleString("fr-FR", {
-	                  minimumFractionDigits: 2, maximumFractionDigits: 2 })
-	            : "", "num");
+            cellule(a.codeArticle);
+            cellule(a.designation);
+            cellule(a.nomCategory);
+            cellule(a.codeCategory);
 
-	        cellule(a.stockActuel);
+            var prix = Number(a.prixVente);
+            cellule(isFinite(prix)
+                ? prix.toLocaleString("fr-FR", {
+                      minimumFractionDigits: 2, maximumFractionDigits: 2 })
+                : "", "num");
 
-	        var tdAction = document.createElement("td");
-	        var lien = document.createElement("a");
-	        lien.className = "btn-detail";
-	        lien.textContent = "Détails";
-	        lien.href = window.contextPath + "/article?codeArticle="
-	            + encodeURIComponent(a.codeArticle);
-	        tdAction.appendChild(lien);
-	        tr.appendChild(tdAction);
+            cellule(a.stockActuel);
 
-	        tbody.appendChild(tr);
-	    });
+            var tdAction = document.createElement("td");
+            var lienDetail = document.createElement("a");
+            lienDetail.className = "btn-detail";
+            lienDetail.textContent = "Détails";
+            lienDetail.href = window.contextPath + "/article?codeArticle="
+                + encodeURIComponent(a.codeArticle);
+            tdAction.appendChild(lienDetail);
+            tr.appendChild(tdAction);
 
-	    // Pagination (côté navigateur)
-	    if (pagServeur) pagServeur.style.display = "none";
+            tbody.appendChild(tr);
+        });
 
-	    if (pagAjax) {
-	        pagAjax.innerHTML = "";
+        // Pagination (côté navigateur)
+        if (pagServeur) pagServeur.style.display = "none";
 
-	        if (nbPages > 1) {
-	            pagAjax.style.display = "flex";
+        if (pagAjax) {
 
-	            function bouton(texte, cible, desactive, actif) {
-	                var b = document.createElement("button");
-	                b.type = "button";
-	                b.textContent = texte;
-	                b.disabled = desactive;
-	                if (actif) b.classList.add("actif");
-	                b.addEventListener("click", function () {
-	                    if (!desactive) afficherListeCategorie(articles, cible);
-	                });
-	                pagAjax.appendChild(b);
-	            }
+            pagAjax.innerHTML = "";
 
-	            bouton("« Précédent", page - 1, page === 1, false);
-	            for (var p = 1; p <= nbPages; p++) {
-	                bouton(String(p), p, false, p === page);
-	            }
-	            bouton("Suivant »", page + 1, page === nbPages, false);
+            if (nbPages > 1) {
 
-	        } else {
-	            pagAjax.style.display = "none";
-	        }
-	    }
-	}
+                pagAjax.style.display = "flex";
+
+                var creerBouton = function (texte, cible, desactive, actif) {
+                    var b = document.createElement("button");
+                    b.type = "button";
+                    b.textContent = texte;
+                    b.disabled = desactive;
+                    if (actif) b.classList.add("actif");
+                    b.addEventListener("click", function () {
+                        if (!desactive) afficherListeCategorie(articles, cible);
+                    });
+                    pagAjax.appendChild(b);
+                };
+
+                creerBouton("« Précédent", page - 1, page === 1, false);
+
+                for (var p = 1; p <= nbPages; p++) {
+                    creerBouton(String(p), p, false, p === page);
+                }
+
+                creerBouton("Suivant »", page + 1, page === nbPages, false);
+
+            } else {
+                pagAjax.style.display = "none";
+            }
+        }
+    }
 
 });
